@@ -1,13 +1,11 @@
 import { getAccessToken } from "../utils/auth";
-
-const BASE_URL =
-  "https://bicmas-academy-main-backend-production.up.railway.app";
+import { getApiV1BaseUrl } from "../lib/apiConfig";
 
 export async function getFieldTasks() {
   const token = getAccessToken();
   if (!token) throw new Error("No access token");
 
-  const res = await fetch(`${BASE_URL}/api/v1/field-tasks`, {
+  const res = await fetch(`${getApiV1BaseUrl()}/field-tasks`, {
     headers: {
       Authorization: `Bearer ${token}`,
     },

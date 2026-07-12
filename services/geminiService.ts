@@ -14,7 +14,7 @@ export const generateHRInsight = async (contextData: string, query: string): Pro
         const response = await ai.models.generateContent({
             model: 'gemini-2.5-flash',
             contents: `
-You are an expert HR Data Analyst for Bicmas Academy.
+You are an expert HR Data Analyst for Prime Impact.
 Analyze the following JSON data context representing learner progress and courses:
 ${contextData}
 

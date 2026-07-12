@@ -30,11 +30,11 @@ import {
 import { generateHRInsight } from "../services/geminiService";
 import { getAccessToken, getCurrentUserName } from "@/utils/auth";
 import { awardPointsToLearner } from "@/api/rewards";
+import { getApiV1BaseUrl } from "@/lib/apiConfig";
 
-const API_BASE =
-  "https://bicmas-academy-main-backend-production.up.railway.app/api/v1";
+const API_BASE = getApiV1BaseUrl();
 
-const COLORS = ["#008080", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6"];
+const COLORS = ["#4f1073", "#55a526", "#f59e0b", "#ef4444", "#6b1a99"];
 
 interface DashboardStats {
   totalLearners: number;
@@ -331,11 +331,11 @@ export const Dashboard: React.FC<DashboardProps> = ({ users = [] }) => {
   return (
     <div className="space-y-6">
       {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-blue-900 to-slate-900 rounded-2xl p-8 text-white shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div className="bg-gradient-to-r from-brand-primary via-brand-primary-dark to-brand-primary rounded-2xl p-8 text-white shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <h1 className="text-3xl font-bold">Good Morning, {userName}</h1>
-          <p className="text-blue-200 mt-1">
-            Here is what's happening at Bicmas Academy today.
+          <p className="text-purple-200 mt-1">
+            Here is what's happening at Prime Impact today.
           </p>
         </div>
         <button
@@ -352,7 +352,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ users = [] }) => {
           icon={<Users className="w-6 h-6 text-white" />}
           title="Total Learners"
           value={stats.totalLearners}
-          gradient="bg-gradient-to-br from-blue-500 to-blue-600"
+          gradient="bg-gradient-to-br from-brand-primary to-brand-primary-dark"
         />
         <StatCard
           icon={<CheckCircle className="w-6 h-6 text-white" />}
@@ -380,12 +380,12 @@ export const Dashboard: React.FC<DashboardProps> = ({ users = [] }) => {
           {/* AI Insight Section */}
           <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
             <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition">
-              <Wand2 className="w-24 h-24 text-blue-600" />
+              <Wand2 className="w-24 h-24 text-brand-primary" />
             </div>
             <div className="flex justify-between items-start mb-4 relative z-10">
               <div className="flex items-center gap-2">
-                <div className="p-2 bg-blue-100 rounded-lg">
-                  <Wand2 className="w-5 h-5 text-blue-600" />
+                <div className="p-2 bg-brand-primary/10 rounded-lg">
+                  <Wand2 className="w-5 h-5 text-brand-primary" />
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-slate-800">
@@ -595,7 +595,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ users = [] }) => {
                 onSubmit={handlePostAnnouncement}
               >
                 <textarea
-                  className="w-full border border-slate-200 rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none resize-none"
+                  className="w-full border border-slate-200 rounded-lg p-2 text-sm focus:ring-2 focus:ring-brand-primary focus:outline-none resize-none"
                   rows={2}
                   placeholder="Type announcement..."
                   value={newAnnouncement}
@@ -614,7 +614,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ users = [] }) => {
               {announcements.map((announcement) => (
                 <div
                   key={announcement.id}
-                  className="p-3 bg-slate-50 border border-slate-100 rounded-lg text-sm text-slate-700 leading-snug relative pl-4 border-l-4 border-l-blue-500"
+                  className="p-3 bg-slate-50 border border-slate-100 rounded-lg text-sm text-slate-700 leading-snug relative pl-4 border-l-4 border-l-brand-accent"
                 >
                   {announcement.text}
                   <span className="block text-[10px] text-slate-400 mt-1">
@@ -653,7 +653,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ users = [] }) => {
                   <input
                     type="text"
                     placeholder="Search name..."
-                    className="w-full pl-9 pr-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none mb-2"
+                    className="w-full pl-9 pr-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-primary focus:outline-none mb-2"
                     value={pointSearch}
                     onChange={(e) => setPointSearch(e.target.value)}
                   />
@@ -666,7 +666,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ users = [] }) => {
                     <button
                       type="button"
                       onClick={toggleSelectAllFilteredLearners}
-                      className="text-blue-600 hover:text-blue-800 font-medium"
+                      className="text-brand-primary hover:text-brand-primary-dark font-medium"
                     >
                       Toggle all filtered
                     </button>
@@ -675,7 +675,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ users = [] }) => {
                     <div
                       key={u.id}
                       onClick={() => toggleLearnerForPoints(u.id)}
-                      className={`p-2 flex items-center gap-3 cursor-pointer hover:bg-slate-50 ${selectedUsersForPoints.includes(u.id) ? "bg-blue-50 border-l-4 border-blue-500" : ""}`}
+                      className={`p-2 flex items-center gap-3 cursor-pointer hover:bg-slate-50 ${selectedUsersForPoints.includes(u.id) ? "bg-brand-primary/10 border-l-4 border-brand-primary" : ""}`}
                     >
                       <img
                         src={u.avatarUrl}
@@ -687,7 +687,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ users = [] }) => {
                         <p className="text-xs text-slate-500">{u.department}</p>
                       </div>
                       {selectedUsersForPoints.includes(u.id) && (
-                        <CheckCircle className="w-4 h-4 text-blue-500" />
+                        <CheckCircle className="w-4 h-4 text-brand-primary" />
                       )}
                     </div>
                   ))}
@@ -701,7 +701,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ users = [] }) => {
                 <input
                   type="number"
                   min={1}
-                  className="w-full p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                  className="w-full p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-primary"
                   value={pointsToAward}
                   onChange={(e) => setPointsToAward(Number(e.target.value))}
                 />
@@ -734,7 +734,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ users = [] }) => {
               <button
                 onClick={handleAwardPoints}
                 disabled={selectedUsersForPoints.length === 0 || awardingPoints}
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg disabled:bg-slate-300 disabled:cursor-not-allowed transition"
+                className="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold py-3 rounded-lg disabled:bg-slate-300 disabled:cursor-not-allowed transition"
               >
                 {awardingPoints ? "Awarding..." : `Award ${pointsToAward} points`}
               </button>
@@ -763,7 +763,7 @@ const StatCard = ({
     <div className="absolute top-0 right-0 -mt-2 -mr-2 w-20 h-20 bg-white opacity-10 rounded-full group-hover:scale-110 transition duration-500"></div>
     <div className="relative z-10 flex items-start justify-between">
       <div>
-        <p className="text-blue-100 text-sm font-medium mb-1">{title}</p>
+        <p className="text-purple-100 text-sm font-medium mb-1">{title}</p>
         <h3 className="text-3xl font-bold">{value}</h3>
       </div>
       <div className="p-3 bg-white/20 rounded-xl backdrop-blur-sm">{icon}</div>

@@ -1,8 +1,7 @@
-const BASE_URL =
-  'https://bicmas-academy-main-backend-production.up.railway.app/api/v1';
+import { getApiV1BaseUrl } from '@/lib/apiConfig';
 
 export async function login(email: string, password: string) {
-  const response = await fetch(`${BASE_URL}/auth/login`, {
+  const response = await fetch(`${getApiV1BaseUrl()}/auth/login`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -10,23 +9,16 @@ export async function login(email: string, password: string) {
     body: JSON.stringify({ email, password }),
   });
 
-  // IMPORTANT: read text first
-  const text = await response.text();
-
-  if (!text) {
-    throw new Error('Empty response from server');
-  }
-
-  let data;
-  try {
-    data = JSON.parse(text);
-  } catch {
-    throw new Error('Invalid JSON response');
-  }
+  const data = await response.json();
 
   if (!response.ok) {
-    throw new Error(data.message || 'Login failed, invalid credentials');
+    throw new Error(data.message || 'Login failed');
   }
 
+  if (!data.accessToken) {
+    throw new Error('No access token in return');
+  }
+
+  localStorage.setItem('accessToken', data.accessToken);
   return data;
 }

@@ -18,8 +18,9 @@ import { getAccessToken } from "@/utils/auth";
 import { mapFormToHrCreatePayload } from "@/utils/hrUserMappers";
 
 
-const API_BASE =
-  "https://bicmas-academy-main-backend-production.up.railway.app/api/v1";
+import { getApiV1BaseUrl } from "@/lib/apiConfig";
+
+const API_BASE = getApiV1BaseUrl();
 
 const authFetch = async (endpoint: string, options: RequestInit = {}) => {
   const token = getAccessToken();
@@ -198,7 +199,7 @@ export const UserManagement: React.FC = () => {
           <input
             type="text"
             placeholder="Search users..."
-            className="w-full pl-10 pr-4 py-2 border border-slate-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full pl-10 pr-4 py-2 border border-slate-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -212,7 +213,7 @@ export const UserManagement: React.FC = () => {
           </button>
           <button
             onClick={handleOpenCreate}
-            className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 text-white rounded text-sm font-medium hover:bg-blue-700"
+            className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 bg-brand-primary text-white rounded text-sm font-medium hover:bg-brand-primary-dark"
           >
             <Plus className="w-4 h-4" /> Add User
           </button>
@@ -263,7 +264,7 @@ export const UserManagement: React.FC = () => {
                       user.role === UserRole.ADMIN
                         ? "bg-purple-100 text-purple-700"
                         : user.role === UserRole.MANAGER
-                        ? "bg-blue-100 text-blue-700"
+                        ? "bg-brand-primary/10 text-brand-primary"
                         : "bg-slate-100 text-slate-700"
                     }`}
                   >
@@ -276,7 +277,7 @@ export const UserManagement: React.FC = () => {
                   <div className="flex justify-end gap-2">
                     <button
                       onClick={() => handleOpenEdit(user)}
-                      className="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded transition"
+                      className="p-1.5 text-slate-500 hover:text-brand-primary hover:bg-brand-primary/10 rounded transition"
                       title="Edit User"
                     >
                       <Edit2 className="w-4 h-4" />
@@ -311,7 +312,7 @@ export const UserManagement: React.FC = () => {
                 <input
                   required
                   type="text"
-                  className="w-full border p-2 rounded focus:ring-2 focus:ring-blue-500"
+                  className="w-full border p-2 rounded focus:ring-2 focus:ring-brand-primary"
                   value={formData.name || ""}
                   onChange={(e) =>
                     setFormData({ ...formData, name: e.target.value })
@@ -325,7 +326,7 @@ export const UserManagement: React.FC = () => {
                 <input
                   required
                   type="email"
-                  className="w-full border p-2 rounded focus:ring-2 focus:ring-blue-500"
+                  className="w-full border p-2 rounded focus:ring-2 focus:ring-brand-primary"
                   value={formData.email || ""}
                   onChange={(e) =>
                     setFormData({ ...formData, email: e.target.value })
@@ -342,7 +343,7 @@ export const UserManagement: React.FC = () => {
                     <Key className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-4 h-4" />
                     <input
                       type={showPassword ? "text" : "password"}
-                      className="w-full pl-9 pr-10 py-2 border border-slate-300 rounded text-slate-700 font-mono text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                      className="w-full pl-9 pr-10 py-2 border border-slate-300 rounded text-slate-700 font-mono text-sm focus:ring-2 focus:ring-brand-primary focus:outline-none"
                       value={formData.password || ""}
                       onChange={(e) =>
                         setFormData({ ...formData, password: e.target.value })
@@ -446,7 +447,7 @@ export const UserManagement: React.FC = () => {
                 </label>
                 <input
                   type="text"
-                  className="w-full border p-2 rounded focus:ring-2 focus:ring-blue-500"
+                  className="w-full border p-2 rounded focus:ring-2 focus:ring-brand-primary"
                   value={formData.group || ""}
                   onChange={(e) =>
                     setFormData({ ...formData, group: e.target.value })
@@ -464,7 +465,7 @@ export const UserManagement: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+                  className="px-4 py-2 bg-brand-primary text-white rounded hover:bg-brand-primary-dark"
                 >
                   {editingId ? "Update User" : "Create User"}
                 </button>

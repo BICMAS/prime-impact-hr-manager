@@ -46,6 +46,13 @@ export interface Course {
   status: string;
 }
 
+export interface CourseHint {
+  title?: string;
+  courseTitle?: string;
+  courseName?: string;
+  name?: string;
+}
+
 export interface LearnerProgress {
   id: string;
   userId: string;
@@ -58,6 +65,10 @@ export interface LearnerProgress {
   dueDate: string;
   completedDate?: string;
   syncStatus: SyncStatus;
+  userName?: string;
+  userDept?: string;
+  courseTitle?: string;
+  courseHint?: CourseHint | null;
 }
 
 export interface Certificate {

@@ -105,7 +105,7 @@ export const FieldTasks: React.FC<FieldTasksProps> = ({ tasks: tasksProp }) => {
               <p className="text-xl font-bold leading-none text-slate-800">
                 {task.user?.fullName || "User"}
               </p>
-              <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">
+              <p className="text-xs font-semibold uppercase tracking-wide text-brand-primary">
                 {task.user?.userRole || "Learner"}
               </p>
             </div>
@@ -159,7 +159,7 @@ export const FieldTasks: React.FC<FieldTasksProps> = ({ tasks: tasksProp }) => {
               onChange={(e) => onCommentChange(task.id, e.target.value)}
               rows={3}
               placeholder="Write a comment for this learner..."
-              className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-700 outline-none transition focus:border-teal-600 focus:bg-white focus:ring-2 focus:ring-teal-100"
+              className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-700 outline-none transition focus:border-brand-primary focus:bg-white focus:ring-2 focus:ring-brand-primary/20"
             />
           </div>
         </article>

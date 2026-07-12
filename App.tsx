@@ -20,9 +20,9 @@ import { Login } from "./components/Login";
 
 import { getAccessToken, clearAuth } from "./utils/auth";
 import { FieldTasks } from "./components/FieldTasks";
+import { getApiV1BaseUrl } from "./lib/apiConfig";
 
-const API_BASE =
-  "https://bicmas-academy-main-backend-production.up.railway.app/api/v1";
+const API_BASE = getApiV1BaseUrl();
 
 enum View {
   DASHBOARD,
@@ -338,7 +338,7 @@ const App: React.FC = () => {
       }}
       className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
         currentView === view
-          ? "bg-[#015656] text-white shadow-md"
+          ? "bg-brand-primary-dark text-white shadow-md"
           : "text-white hover:bg-slate-800"
       }`}
     >
@@ -377,17 +377,19 @@ const App: React.FC = () => {
     <div className="min-h-screen bg-slate-50 flex text-slate-900">
       {/* Sidebar */}
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-30 w-64 bg-[#008080] text-white transform transition-transform duration-300 ${
+        className={`fixed lg:static inset-y-0 left-0 z-30 w-64 bg-brand-primary text-white transform transition-transform duration-300 ${
           isSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >
         <div className="h-full flex flex-col p-4">
-          <div className="px-2 py-6 border-b border-white mb-6">
-            <img
-              src="/img/bicmas-logo.png"
-              alt="Bicmas Academy"
-              className="w-16 h-16 mx-auto"
-            />
+          <div className="px-2 py-6 border-b border-white/20 mb-6">
+            <div className="bg-white rounded-xl p-3 flex items-center justify-center">
+              <img
+                src="/img/prime-impact-logo.png"
+                alt="Prime Impact"
+                className="max-h-16 w-auto object-contain"
+              />
+            </div>
           </div>
 
           <nav className="flex-1 space-y-1">
@@ -426,7 +428,7 @@ const App: React.FC = () => {
           <div className="pt-6 border-t border-white">
             <button
               onClick={handleLogout}
-              className="w-full flex items-center gap-3 px-4 py-3 hover:text-[#015656] transition"
+              className="w-full flex items-center gap-3 px-4 py-3 hover:text-brand-accent transition"
             >
               <LogOut size={20} />
               <span>Logout</span>

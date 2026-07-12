@@ -18,8 +18,9 @@ interface CertificateManagementProps {
   certificates: Certificate[];
 }
 
-const API_BASE =
-  "https://bicmas-academy-main-backend-production.up.railway.app/api/v1";
+import { getApiV1BaseUrl } from "@/lib/apiConfig";
+
+const API_BASE = getApiV1BaseUrl();
 
 export const CertificateManagement: React.FC<CertificateManagementProps> = ({ users, courses, certificates }) => {
   const [activeTab, setActiveTab] = useState<'issued' | 'templates'>('issued');
@@ -332,13 +333,13 @@ export const CertificateManagement: React.FC<CertificateManagementProps> = ({ us
         <div className="flex border-b border-slate-200">
             <button 
                 onClick={() => setActiveTab('issued')}
-                className={`px-6 py-4 text-sm font-medium flex items-center gap-2 border-b-2 transition-colors ${activeTab === 'issued' ? 'border-blue-600 text-blue-600 bg-blue-50/50' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
+                className={`px-6 py-4 text-sm font-medium flex items-center gap-2 border-b-2 transition-colors ${activeTab === 'issued' ? 'border-brand-primary text-brand-primary bg-brand-primary/10/50' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
             >
                 <Award className="w-4 h-4" /> Issued Certificates
             </button>
             <button 
                 onClick={() => setActiveTab('templates')}
-                className={`px-6 py-4 text-sm font-medium flex items-center gap-2 border-b-2 transition-colors ${activeTab === 'templates' ? 'border-blue-600 text-blue-600 bg-blue-50/50' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
+                className={`px-6 py-4 text-sm font-medium flex items-center gap-2 border-b-2 transition-colors ${activeTab === 'templates' ? 'border-brand-primary text-brand-primary bg-brand-primary/10/50' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
             >
                 <Layout className="w-4 h-4" /> Certificate Templates
             </button>
@@ -392,7 +393,7 @@ export const CertificateManagement: React.FC<CertificateManagementProps> = ({ us
                       <button
                         onClick={handleDownloadLatest}
                         disabled={downloadingLatest}
-                        className="text-slate-600 hover:text-blue-600 flex items-center gap-1 text-xs font-medium border border-slate-200 rounded px-3 py-2 disabled:opacity-60"
+                        className="text-slate-600 hover:text-brand-primary flex items-center gap-1 text-xs font-medium border border-slate-200 rounded px-3 py-2 disabled:opacity-60"
                       >
                         <Download className="w-3 h-3" />
                         {downloadingLatest ? "Downloading..." : "Download Latest Certificate"}
@@ -424,13 +425,13 @@ export const CertificateManagement: React.FC<CertificateManagementProps> = ({ us
                                           ? window.open(cert.certificateUrl, "_blank")
                                           : handleDownloadById(cert.id)
                                       }
-                                      className="text-slate-500 hover:text-blue-600 flex items-center gap-1 text-xs font-medium border border-slate-200 rounded px-2 py-1"
+                                      className="text-slate-500 hover:text-brand-primary flex items-center gap-1 text-xs font-medium border border-slate-200 rounded px-2 py-1"
                                     >
                                         <Download className="w-3 h-3" /> Download
                                     </button>
                                     <button
                                       onClick={() => handleDownloadById(cert.id)}
-                                      className="text-slate-500 hover:text-blue-600 flex items-center gap-1 text-xs font-medium border border-slate-200 rounded px-2 py-1"
+                                      className="text-slate-500 hover:text-brand-primary flex items-center gap-1 text-xs font-medium border border-slate-200 rounded px-2 py-1"
                                     >
                                         <Download className="w-3 h-3" /> Download by ID
                                     </button>
@@ -506,7 +507,7 @@ export const CertificateManagement: React.FC<CertificateManagementProps> = ({ us
                                             <td className="px-6 py-3">
                                                 <div className="relative w-64">
                                                     <select 
-                                                        className="w-full border border-slate-300 rounded px-3 py-2 text-slate-700 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                                        className="w-full border border-slate-300 rounded px-3 py-2 text-slate-700 focus:ring-2 focus:ring-brand-primary focus:border-brand-primary"
                                                         value={courseMappings[course.id] || ''}
                                                         disabled={assignableTemplates.length === 0}
                                                         onChange={(e) =>
@@ -526,7 +527,7 @@ export const CertificateManagement: React.FC<CertificateManagementProps> = ({ us
                                                         ))}
                                                     </select>
                                                     {assigningCourseId === course.id && (
-                                                      <p className="mt-1 text-[11px] text-blue-600">Assigning...</p>
+                                                      <p className="mt-1 text-[11px] text-brand-primary">Assigning...</p>
                                                     )}
                                                 </div>
                                             </td>

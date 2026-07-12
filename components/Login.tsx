@@ -41,10 +41,9 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
   return (
     <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4 relative">
       <div className="bg-white rounded-lg shadow-2xl w-full max-w-md overflow-hidden z-10">
-        <div className="p-8 bg-[#008080] text-center">
-          <img src="/img/bicmas-logo.png" alt="Bicmas Academy" className="w-16 h-16 mx-auto" />
-          <h1 className="text-2xl font-bold text-white">Bicmas Academy</h1>
-          <p className="text-blue-100 text-sm mt-2">HR & Administration Portal</p>
+        <div className="p-8 bg-white text-center border-b border-slate-100">
+          <img src="/img/prime-impact-logo.png" alt="Prime Impact" className="h-20 mx-auto mb-4 object-contain" />
+          <p className="text-slate-500 text-sm mt-2">HR & Administration Portal</p>
         </div>
         
         <div className="p-8">
@@ -61,8 +60,8 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
                 <input 
                   type="email" 
                   required
-                  className="w-full pl-10 pr-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none transition"
-                  placeholder="admin@bicmas.com"
+                  className="w-full pl-10 pr-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-primary focus:outline-none transition"
+                  placeholder="admin@primeimpact.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
@@ -76,7 +75,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
                 <input 
                   type={showPassword ? "text" : "password"}
                   required
-                  className="w-full pl-10 pr-12 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none transition"
+                  className="w-full pl-10 pr-12 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-primary focus:outline-none transition"
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -94,7 +93,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
             <button 
               type="submit" 
               disabled={isLoading}
-              className="w-full bg-[#008080]/80 hover:bg-[#008080] text-white font-bold py-3 rounded-lg flex items-center justify-center gap-2 transition transform active:scale-95"
+              className="w-full bg-brand-accent hover:bg-brand-accent-dark text-white font-bold py-3 rounded-lg flex items-center justify-center gap-2 transition transform active:scale-95"
             >
               {isLoading ? 'Signing in…' : 'Sign In'}
               {!isLoading && <ArrowRight size={18} />}
@@ -103,7 +102,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
         </div>
         
         <div className="bg-slate-50 p-4 text-center text-xs text-slate-400 border-t border-slate-100">
-          &copy; {new Date().getFullYear()} Bicmas Academy. All rights reserved.
+          &copy; {new Date().getFullYear()} Prime Impact. All rights reserved.
         </div>
       </div>
     </div>

@@ -6,6 +6,9 @@ import {
   getLearnersCourseTracking,
 } from '../api/progressTracking';
 import { getAccessToken } from '../utils/auth';
+import { getApiV1BaseUrl } from '@/lib/apiConfig';
+
+const API_BASE = getApiV1BaseUrl();
 
 interface ProgressTrackingProps {
   users: User[];
@@ -25,9 +28,6 @@ export const ProgressTracking: React.FC<ProgressTrackingProps> = ({ users, cours
   const [loadingTracking, setLoadingTracking] = useState(false);
   const [fetchedUsers, setFetchedUsers] = useState<User[]>([]);
   const [fetchedCourses, setFetchedCourses] = useState<Course[]>([]);
-
-  const API_BASE =
-    "https://bicmas-academy-main-backend-production.up.railway.app/api/v1";
 
   const availableUsers = users.length > 0 ? users : fetchedUsers;
   const availableCourses = courses.length > 0 ? courses : fetchedCourses;
@@ -210,34 +210,42 @@ export const ProgressTracking: React.FC<ProgressTrackingProps> = ({ users, cours
         }
       });
 
-      const normalizedRows = list.map((row: any) => {
-        const normalized = normalizeTrackingRow(row);
-        const learnerId = (normalized as any).userId || row.learnerId || row.userId;
-        const fallback = learnerCourseLookup.get(learnerId);
+      const normalizedRows: LearnerProgress[] = list.map(
+        (row: Record<string, unknown>) => {
+          const normalized = normalizeTrackingRow(row);
+          const learnerId =
+            normalized.userId || String(row.learnerId ?? row.userId ?? "");
+          const fallback = learnerCourseLookup.get(learnerId);
 
-        if (fallback) {
-          (normalized as any).courseId = (normalized as any).courseId || fallback.courseId;
-          (normalized as any).courseTitle =
-            (normalized as any).courseTitle || fallback.courseTitle;
-          (normalized as any).dueDate = (normalized as any).dueDate || fallback.dueDate || "";
-        }
+          if (fallback) {
+            normalized.courseId = normalized.courseId || fallback.courseId;
+            normalized.courseTitle =
+              normalized.courseTitle || fallback.courseTitle;
+            normalized.dueDate = normalized.dueDate || fallback.dueDate || "";
+          }
 
-        return normalized;
-      });
+          return normalized;
+        },
+      );
 
       // Some responses omit courseId/courseTitle in /learners/course-tracking.
       // Enrich those rows using /learners/:learnerId/course-tracking.
       const missingCourseRows = normalizedRows.filter(
-        (row) => row.userId && !((row as any).courseId || (row as any).courseTitle),
+        (row: LearnerProgress) =>
+          row.userId && !(row.courseId || row.courseTitle),
       );
 
       if (missingCourseRows.length > 0) {
-        const uniqueLearnerIds = Array.from(
-          new Set(missingCourseRows.map((row) => row.userId).filter(Boolean)),
+        const uniqueLearnerIds: string[] = Array.from(
+          new Set(
+            missingCourseRows
+              .map((row: LearnerProgress) => row.userId)
+              .filter((id): id is string => Boolean(id)),
+          ),
         );
 
         const detailedResults = await Promise.allSettled(
-          uniqueLearnerIds.map((id) => getLearnerCourseTrackingById(id)),
+          uniqueLearnerIds.map((id: string) => getLearnerCourseTrackingById(id)),
         );
 
         const learnerCourseMap = new Map<string, { courseId: string; courseTitle: string }>();
@@ -245,6 +253,7 @@ export const ProgressTracking: React.FC<ProgressTrackingProps> = ({ users, cours
         detailedResults.forEach((result, idx) => {
           if (result.status !== "fulfilled") return;
           const learnerId = uniqueLearnerIds[idx];
+          if (!learnerId) return;
           const payload = result.value;
           const detailList = Array.isArray(payload)
             ? payload
@@ -273,7 +282,7 @@ export const ProgressTracking: React.FC<ProgressTrackingProps> = ({ users, cours
           }
         });
 
-        normalizedRows.forEach((row: any) => {
+        normalizedRows.forEach((row: LearnerProgress) => {
           if (row.userId && !row.courseId && !row.courseTitle) {
             const enriched = learnerCourseMap.get(row.userId);
             if (enriched) {
@@ -285,8 +294,8 @@ export const ProgressTracking: React.FC<ProgressTrackingProps> = ({ users, cours
       }
 
       const dedupedMap = new Map<string, LearnerProgress>();
-      normalizedRows.forEach((normalized) => {
-        const key = `${normalized.userId || "unknown-user"}::${normalized.courseId || (normalized as any).courseTitle || "unknown-course"}`;
+      normalizedRows.forEach((normalized: LearnerProgress) => {
+        const key = `${normalized.userId || "unknown-user"}::${normalized.courseId || normalized.courseTitle || "unknown-course"}`;
         const existing = dedupedMap.get(key);
         if (
           !existing ||
@@ -585,7 +594,7 @@ export const ProgressTracking: React.FC<ProgressTrackingProps> = ({ users, cours
   const getStatusColor = (status: CourseStatus) => {
     switch (status) {
       case CourseStatus.COMPLETED: return 'bg-green-100 text-green-700';
-      case CourseStatus.IN_PROGRESS: return 'bg-blue-100 text-blue-700';
+      case CourseStatus.IN_PROGRESS: return 'bg-brand-primary/10 text-brand-primary';
       case CourseStatus.OVERDUE: return 'bg-red-100 text-red-700';
       default: return 'bg-slate-100 text-slate-600';
     }
@@ -603,13 +612,13 @@ export const ProgressTracking: React.FC<ProgressTrackingProps> = ({ users, cours
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search learner or course..."
-                className="pl-9 pr-3 py-2 border border-slate-300 rounded text-sm focus:ring-blue-500 focus:outline-none bg-white"
+                className="pl-9 pr-3 py-2 border border-slate-300 rounded text-sm focus:ring-brand-primary focus:outline-none bg-white"
              />
            </div>
            <div className="relative">
              <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-4 h-4" />
              <select 
-                className="pl-9 pr-4 py-2 border border-slate-300 rounded text-sm focus:ring-blue-500 focus:outline-none appearance-none bg-white"
+                className="pl-9 pr-4 py-2 border border-slate-300 rounded text-sm focus:ring-brand-primary focus:outline-none appearance-none bg-white"
                 value={filterDept}
                 onChange={e => setFilterDept(e.target.value)}
              >
@@ -621,7 +630,7 @@ export const ProgressTracking: React.FC<ProgressTrackingProps> = ({ users, cours
            </div>
            <div className="relative">
              <select 
-                className="px-4 py-2 border border-slate-300 rounded text-sm focus:ring-blue-500 focus:outline-none bg-white"
+                className="px-4 py-2 border border-slate-300 rounded text-sm focus:ring-brand-primary focus:outline-none bg-white"
                 value={filterStatus}
                 onChange={e => setFilterStatus(e.target.value)}
              >
@@ -634,7 +643,7 @@ export const ProgressTracking: React.FC<ProgressTrackingProps> = ({ users, cours
            </div>
            <div className="relative">
              <select
-                className="px-4 py-2 border border-slate-300 rounded text-sm focus:ring-blue-500 focus:outline-none bg-white"
+                className="px-4 py-2 border border-slate-300 rounded text-sm focus:ring-brand-primary focus:outline-none bg-white"
                 value={sortBy}
                 onChange={e => setSortBy(e.target.value)}
              >
@@ -650,7 +659,7 @@ export const ProgressTracking: React.FC<ProgressTrackingProps> = ({ users, cours
            </div>
            <div className="relative">
              <select
-                className="px-4 py-2 border border-slate-300 rounded text-sm focus:ring-blue-500 focus:outline-none bg-white"
+                className="px-4 py-2 border border-slate-300 rounded text-sm focus:ring-brand-primary focus:outline-none bg-white"
                 value={selectedLearnerId}
                 onChange={async (e) => {
                   const learnerId = e.target.value;
@@ -690,7 +699,7 @@ export const ProgressTracking: React.FC<ProgressTrackingProps> = ({ users, cours
                 ? loadTracking()
                 : loadTracking(selectedLearnerId)
             }
-            className="flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-800"
+            className="flex items-center gap-2 text-sm font-medium text-brand-primary hover:text-brand-primary-dark"
           >
               <RefreshCw className="w-4 h-4" /> Refresh Data
           </button>
@@ -740,7 +749,7 @@ export const ProgressTracking: React.FC<ProgressTrackingProps> = ({ users, cours
                   <td className="px-6 py-3">
                     <div className="flex items-center gap-2">
                         <div className="w-24 h-2 bg-slate-100 rounded-full overflow-hidden">
-                            <div className="h-full bg-blue-500" style={{ width: `${item.progressPercent}%` }}></div>
+                            <div className="h-full bg-brand-primary" style={{ width: `${item.progressPercent}%` }}></div>
                         </div>
                         <span className="text-xs text-slate-500">
                           {item.progressPercent >= 100

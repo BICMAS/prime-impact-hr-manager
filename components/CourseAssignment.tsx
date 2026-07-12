@@ -4,8 +4,9 @@ import { Calendar, Users, Book } from "lucide-react";
 import { generateCourseDescription } from "../services/geminiService";
 import { getAccessToken } from "../utils/auth";
 
-const API_BASE =
-  "https://bicmas-academy-main-backend-production.up.railway.app/api/v1";
+import { getApiV1BaseUrl } from "@/lib/apiConfig";
+
+const API_BASE = getApiV1BaseUrl();
 
 interface CourseAssignmentProps {
   onAssignmentSuccess?: () => Promise<void> | void;
@@ -217,7 +218,7 @@ useEffect(() => {
         {/* Course select */}
         <div className="bg-white p-6 rounded-lg border shadow-sm">
           <h3 className="font-bold mb-3 flex items-center gap-2">
-            <Book className="w-5 h-5 text-blue-600" /> Select Course
+            <Book className="w-5 h-5 text-brand-primary" /> Select Course
           </h3>
 
           <select
@@ -234,7 +235,7 @@ useEffect(() => {
           </select>
 
           {aiDescription && (
-            <div className="mt-3 text-xs bg-blue-50 p-3 rounded border">
+            <div className="mt-3 text-xs bg-brand-primary/10 p-3 rounded border">
               <strong>AI Summary:</strong> {aiDescription}
             </div>
           )}
@@ -243,7 +244,7 @@ useEffect(() => {
         {/* Settings */}
         <div className="bg-white p-6 rounded-lg border shadow-sm">
           <h3 className="font-bold mb-3 flex items-center gap-2">
-            <Calendar className="w-5 h-5 text-blue-600" /> Settings
+            <Calendar className="w-5 h-5 text-brand-primary" /> Settings
           </h3>
 
           <label className="block text-sm mb-1">Deadline</label>
@@ -258,7 +259,7 @@ useEffect(() => {
         <button
           onClick={handleAssign}
           disabled={loading || !selectedCourseId || !deadline || selectedUserIds.length === 0}
-          className="w-full py-3 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 disabled:bg-slate-300"
+          className="w-full py-3 bg-brand-primary text-white rounded-lg font-medium hover:bg-brand-primary-dark disabled:bg-slate-300"
         >
           {loading ? "Assigning…" : "Assign Course"}
         </button>
@@ -270,7 +271,7 @@ useEffect(() => {
       <div className="lg:col-span-2 bg-white rounded-lg border shadow-sm flex flex-col h-[600px]">
         <div className="p-4 border-b bg-slate-50 flex justify-between">
           <h3 className="font-bold flex items-center gap-2">
-            <Users className="w-5 h-5 text-blue-600" /> Select Learners
+            <Users className="w-5 h-5 text-brand-primary" /> Select Learners
           </h3>
           <span className="text-sm text-slate-500">
             {selectedUserIds.length} selected
@@ -280,7 +281,7 @@ useEffect(() => {
         <div className="p-2 border-b">
           <button
             onClick={selectAll}
-            className="text-sm text-blue-600 font-medium"
+            className="text-sm text-brand-primary font-medium"
           >
             {selectedUserIds.length === users.length
               ? "Deselect All"
@@ -295,14 +296,14 @@ useEffect(() => {
               onClick={() => toggleUser(user.id)}
               className={`p-3 rounded border cursor-pointer flex items-center gap-3 ${
                 selectedUserIds.includes(user.id)
-                  ? "border-blue-500 bg-blue-50"
+                  ? "border-brand-primary bg-brand-primary/10"
                   : "border-slate-200 hover:border-slate-300"
               }`}
             >
               <div
                 className={`w-4 h-4 rounded border ${
                   selectedUserIds.includes(user.id)
-                    ? "bg-blue-500 border-blue-500"
+                    ? "bg-brand-primary/100 border-brand-primary"
                     : "border-slate-400"
                 }`}
               />

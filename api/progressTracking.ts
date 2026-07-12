@@ -1,7 +1,8 @@
 import { getAccessToken } from "../utils/auth";
 
-const API_BASE =
-  "https://bicmas-academy-main-backend-production.up.railway.app/api/v1";
+import { getApiV1BaseUrl } from "../lib/apiConfig";
+
+const API_BASE = getApiV1BaseUrl();
 
 async function fetchWithAuth(url: string) {
   const token = getAccessToken();

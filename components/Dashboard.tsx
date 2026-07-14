@@ -42,6 +42,28 @@ interface DashboardStats {
   overdueCourses: number;
   activeAssignments: number;
   topPerformers: User[];
+  scoreLeaderboard?: {
+    enabled: boolean;
+    entries: Array<{
+      rank: number;
+      id: string;
+      name: string;
+      department?: string | null;
+      value: number;
+      label: string;
+    }>;
+  };
+  pointsLeaderboard?: {
+    enabled: boolean;
+    entries: Array<{
+      rank: number;
+      id: string;
+      name: string;
+      department?: string | null;
+      value: number;
+      label: string;
+    }>;
+  };
   completionByDepartment: {
     name: string;
     completed: number;
@@ -92,6 +114,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ users = [] }) => {
   const [awardPointsFailures, setAwardPointsFailures] = useState<
     { learnerName: string; error: string }[]
   >([]);
+  const [leaderboardMetric, setLeaderboardMetric] = useState<"points" | "score">("score");
 
   const learnersForPoints = users.filter((u) => {
     const role = String((u as any).role ?? (u as any).userRole ?? "").toUpperCase();
@@ -118,9 +141,24 @@ export const Dashboard: React.FC<DashboardProps> = ({ users = [] }) => {
     return typeof fallback === "number" ? fallback : 0;
   };
 
-  const sortedTopPerformers = [...(stats?.topPerformers ?? [])].sort(
-    (a, b) => getPerformerPoints(b) - getPerformerPoints(a),
-  );
+  const getPerformerMetric = (performer: any) => {
+    if (leaderboardMetric === "score") {
+      return typeof performer?.avgScore === "number" ? performer.avgScore : 0;
+    }
+    return getPerformerPoints(performer);
+  };
+
+  const leaderboardEntries =
+    leaderboardMetric === "score"
+      ? stats?.scoreLeaderboard?.entries ?? []
+      : stats?.pointsLeaderboard?.entries ?? [];
+
+  const sortedTopPerformers =
+    leaderboardEntries.length > 0
+      ? leaderboardEntries
+      : [...(stats?.topPerformers ?? [])].sort(
+          (a, b) => getPerformerMetric(b) - getPerformerMetric(a),
+        );
 
   const fetchAnnouncements = async () => {
     try {
@@ -331,7 +369,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ users = [] }) => {
   return (
     <div className="space-y-6">
       {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-brand-primary via-brand-primary-dark to-brand-primary rounded-2xl p-8 text-white shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div className="bg-linear-to-r from-brand-primary via-brand-primary-dark to-brand-primary rounded-2xl p-8 text-white shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <h1 className="text-3xl font-bold">Good Morning, {userName}</h1>
           <p className="text-purple-200 mt-1">
@@ -520,12 +558,31 @@ export const Dashboard: React.FC<DashboardProps> = ({ users = [] }) => {
         <div className="space-y-6">
           {/* Leaderboard */}
           <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div className="p-4 border-b border-slate-100 bg-gradient-to-r from-yellow-500 to-amber-500 text-white flex justify-between items-center">
+            <div className="p-4 border-b border-slate-100 bg-linear-to-r from-yellow-500 to-amber-500 text-white flex justify-between items-center">
               <div className="flex items-center gap-2">
                 <Trophy className="w-5 h-5 text-white" />
                 <h3 className="font-bold">Top Performers</h3>
               </div>
-              <Star className="w-5 h-5 text-white/50" />
+              <div className="flex rounded-lg bg-white/20 p-1 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setLeaderboardMetric("score")}
+                  className={`rounded px-2 py-1 ${
+                    leaderboardMetric === "score" ? "bg-white text-amber-700" : "text-white"
+                  }`}
+                >
+                  Quiz
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLeaderboardMetric("points")}
+                  className={`rounded px-2 py-1 ${
+                    leaderboardMetric === "points" ? "bg-white text-amber-700" : "text-white"
+                  }`}
+                >
+                  Coins
+                </button>
+              </div>
             </div>
             <div className="divide-y divide-slate-100">
               {sortedTopPerformers.map((user, index) => (
@@ -535,34 +592,37 @@ export const Dashboard: React.FC<DashboardProps> = ({ users = [] }) => {
                 >
                   <div
                     className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm ${
-                      index === 0
+                      (user as any).rank === 1 || index === 0
                         ? "bg-yellow-100 text-yellow-700"
-                        : index === 1
+                        : (user as any).rank === 2 || index === 1
                           ? "bg-slate-100 text-slate-700"
-                          : index === 2
+                          : (user as any).rank === 3 || index === 2
                             ? "bg-orange-100 text-orange-700"
                             : "bg-white text-slate-500 border border-slate-100"
                     }`}
                   >
-                    {index + 1}
+                    {(user as any).rank ?? index + 1}
                   </div>
                   <img
-                    src={user.avatarUrl}
+                    src={(user as any).avatarUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent((user as any).name || (user as any).fullName || "User")}&background=random`}
                     alt=""
                     className="w-10 h-10 rounded-full border border-slate-100"
                   />
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-semibold text-slate-900 truncate">
-                      {(user as any).fullName || user.name}
+                      {(user as any).name || (user as any).fullName}
                     </p>
-                    <p className="text-xs text-slate-500">{user.department}</p>
+                    <p className="text-xs text-slate-500">{(user as any).department || "—"}</p>
                   </div>
                   <div className="text-right">
                     <span className="block font-bold text-slate-800">
-                      {getPerformerPoints(user)}
+                      {(user as any).label ??
+                        (leaderboardMetric === "score"
+                          ? `${getPerformerMetric(user)}%`
+                          : getPerformerPoints(user))}
                     </span>
                     <span className="text-[10px] text-slate-400 uppercase tracking-wider">
-                      pts
+                      {leaderboardMetric === "score" ? "avg quiz" : "pts"}
                     </span>
                   </div>
                 </div>

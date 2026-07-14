@@ -716,20 +716,21 @@ export const ProgressTracking: React.FC<ProgressTrackingProps> = ({ users, cours
                 <th className="px-6 py-3">Course</th>
                 <th className="px-6 py-3">Status</th>
                 <th className="px-6 py-3">Progress</th>
+                <th className="px-6 py-3">Quiz Score</th>
                 <th className="px-6 py-3">Due Date</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {loadingTracking && (
                 <tr>
-                  <td colSpan={5} className="px-6 py-6 text-center text-sm text-slate-500">
+                  <td colSpan={6} className="px-6 py-6 text-center text-sm text-slate-500">
                     Loading progress data...
                   </td>
                 </tr>
               )}
               {!loadingTracking && data.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="px-6 py-6 text-center text-sm text-slate-500">
+                  <td colSpan={6} className="px-6 py-6 text-center text-sm text-slate-500">
                     No progress tracking data found.
                   </td>
                 </tr>
@@ -757,6 +758,13 @@ export const ProgressTracking: React.FC<ProgressTrackingProps> = ({ users, cours
                             : `${item.progressPercent}% (${100 - item.progressPercent}% incomplete)`}
                         </span>
                     </div>
+                  </td>
+                  <td className="px-6 py-3 text-slate-700">
+                    {item.score != null ? (
+                      <span className="font-medium text-emerald-700">{item.score}%</span>
+                    ) : (
+                      <span className="text-slate-400">—</span>
+                    )}
                   </td>
                   <td className="px-6 py-3 text-slate-500">{item.dueDate}</td>
                 </tr>
